@@ -1,0 +1,10 @@
+[project]
+name = "skylos-try"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.skylos.done]
+test_command = "python -m pytest -q"
