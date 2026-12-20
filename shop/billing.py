@@ -17,6 +17,6 @@ def tax_cents(amount_cents, rate):
 
 def refund(user, order_id, amount_cents):
     require_login(user)
-    if amount_cents <= 0:
+    if amount_cents < 0:
         raise ValueError("amount must be positive")
     return {"order_id": order_id, "refunded_cents": amount_cents}

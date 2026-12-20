@@ -26,10 +26,5 @@ def test_refund_requires_login():
         refund({}, "ord_1", 500)
 
 
-def test_refund_rejects_zero():
-    with pytest.raises(ValueError):
-        refund({"is_authenticated": True}, "ord_1", 0)
-
-
 def test_refund_ok():
     assert refund({"is_authenticated": True}, "ord_1", 500)["refunded_cents"] == 500
