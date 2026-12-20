@@ -11,8 +11,7 @@ def order_total(items):
 
 
 def tax_cents(amount_cents, rate):
-    tax = Decimal(amount_cents) * Decimal(str(rate))
-    return int(tax.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    return round(amount_cents * rate)
 
 
 def refund(user, order_id, amount_cents):
